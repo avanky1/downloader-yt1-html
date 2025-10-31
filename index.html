@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>YouTube Downloader</title>
+<style>
+  body { font-family: Arial; background:#111; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh; }
+  .box { background:#222; padding:20px; border-radius:10px; width:350px; text-align:center; }
+  input, button { width:100%; padding:10px; margin-top:10px; border-radius:6px; border:none; }
+  button { background:#ff3b3b; color:#fff; cursor:pointer; }
+  button:hover { background:#ff0000; }
+  a { color:#4cff4c; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>YouTube to MP4</h2>
+  <input id="ytURL" type="text" placeholder="Paste YouTube link here">
+  <button onclick="convert()">Convert</button>
+  <p id="status"></p>
+</div>
+
+<script>
+async function convert() {
+  const url = document.getElementById("ytURL").value.trim();
+  if (!url) return alert("Please paste a link!");
+
+  document.getElementById("status").innerText = "Converting... ⏳";
+
+  const res = await fetch("/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url })
+  });
+
+  const data = await res.json();
+  if (data.link) {
+    document.getElementById("status").innerHTML =
+      `✅ <a href="${data.link}" target="_blank">Download MP4</a>`;
+  } else {
+    document.getElementById("status").innerText = "❌ Failed to get link.";
+  }
+}
+</script>
+
+</body>
+</html>
